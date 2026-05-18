@@ -4,6 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-actix-web = "4.12.1"
-maxminddb = "0.26.0"
-moka = { version = "0.12.11", features = ["future"] }
+actix-web = "4.13.0"
+maxminddb = "0.28.1"
+moka = { version = "0.12.15", features = ["future"] }
