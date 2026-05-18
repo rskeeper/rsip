@@ -1,6 +1,7 @@
 mod geoip;
 
 use actix_web::{App, HttpRequest, HttpResponse, HttpServer, Responder, get, routes, web};
+use std::collections::HashMap;
 use std::net::IpAddr;
 
 const _VERSION_: &'static str = "v1.0.1";
@@ -23,7 +24,9 @@ async fn ip(_req: HttpRequest) -> Result<HttpResponse, actix_web::Error> {
                 .unwrap_or_else(|| "unknown".parse::<IpAddr>().unwrap())
         });
 
-    Ok(HttpResponse::Ok().json(format!("IP: {}", _ip)))
+    let mut _rs = HashMap::new();
+    _rs.insert("ip", _ip);
+    Ok(HttpResponse::Ok().json(_rs))
 }
 
 #[get("/ip/info/{ip}")]
